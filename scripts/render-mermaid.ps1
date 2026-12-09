@@ -1,6 +1,5 @@
-﻿# 功能：把 md 里第 N 个 mermaid 块渲染成 PNG（调 mmdc）
-# 依赖：mmdc（`pnpm add -g @mermaid-js/mermaid-cli`），以及一个可用的 Chrome；
-#       环境变量：MMDC=mmdc.cmd 路径｜NODE_BIN=node 所在目录｜PUPPETEER_CONFIG=puppeteer.json｜OUT_DIR=输出目录
+# 功能：把 md 里第 N 个 mermaid 块渲染成 PNG（调 mmdc）
+# 依赖：mmdc（@mermaid-js/mermaid-cli）＋ 一个 Chrome；环境变量 MMDC／NODE_BIN／PUPPETEER_CONFIG／OUT_DIR
 # 用法：powershell -NoProfile -ExecutionPolicy Bypass -File render-mermaid.ps1 <md路径> [-Block 1] [-Out png路径]
 param(
   [Parameter(Mandatory=$true)][string]$Path,
@@ -13,8 +12,8 @@ $ErrorActionPreference = "Stop"
 $mmdc = if ($env:MMDC) { $env:MMDC } else { "mmdc" }
 if (-not (Test-Path $mmdc)) { Write-Error "mmdc 未安装：$mmdc"; exit 2 }
 # mmdc.cmd 里调 node；DSH 的 node 不在 PATH 上，补进去
-# 若 node 不在 PATH，用 $env:NODE_BIN 指过去
-if ($env:NODE_BIN) { $env:PATH = $env:NODE_BIN + ";" + $env:PATH }
+$nodeBin = $env:NODE_BIN
+if (Test-Path $nodeBin) { $env:PATH = $nodeBin + ";" + $env:PATH }
 if (-not (Test-Path $Path)) { Write-Error "找不到输入：$Path"; exit 2 }
 $lines = Get-Content -LiteralPath $Path -Encoding UTF8
 $blocks = @(); $cur = $null
