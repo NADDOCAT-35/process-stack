@@ -1,0 +1,12 @@
+﻿CC BY 4.0 · 文档
+================
+
+Copyright (c) 2026 NADDOCAT-35
+
+本仓的**文档**（README、SPEC、TEMPLATE、theory/、boards/ 的说明文字、examples/ 的说明文字）
+采用 Creative Commons Attribution 4.0 International（CC BY 4.0）许可。
+
+你可以自由地共享与改编，条件是保留署名与许可声明。
+完整条款：https://creativecommons.org/licenses/by/4.0/legalcode
+
+脚本（scripts/ 下的 .py/.ps1）另采 MIT，见 LICENSE-code。
